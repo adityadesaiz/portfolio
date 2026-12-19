@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,8 +17,10 @@ const images = [
 function ImageRow({ src, alt }: { src: string; alt: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(() => {
+    if (prefersReducedMotion) return;
     if (!containerRef.current || !imageRef.current) return;
 
     gsap.fromTo(
@@ -55,7 +58,7 @@ function ImageRow({ src, alt }: { src: string; alt: string }) {
     <div
       ref={containerRef}
       className="w-full aspect-video overflow-hidden rounded-sm relative group"
-      style={{ clipPath: 'inset(100% 0 0% 0)' }}
+      style={{ clipPath: prefersReducedMotion ? 'inset(0% 0 0% 0)' : undefined }}
       data-cursor-hover
     >
       <img
@@ -75,7 +78,8 @@ export function InnovationSection() {
     <section id="innovation" className="w-full py-[12vw] px-6 md:px-10">
       <div className="content-container">
         <ScrollReveal className="mb-12">
-          <h2 className="section-headline">The Craft</h2>
+          <p className="section-label mb-4">( VISUAL CONTEXT )</p>
+          <h2 className="section-headline">Architecture in Focus</h2>
         </ScrollReveal>
 
         <div className="flex flex-col gap-8">
@@ -86,13 +90,11 @@ export function InnovationSection() {
 
         <div className="mt-12 flex justify-center">
           <a
-            href="https://adityadesaiz.github.io/resume/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:aditya.desai.ai@gmail.com"
             className="font-archivo font-semibold text-lg text-amber link-hover inline-flex items-center gap-2"
             data-cursor-hover
           >
-            Explore the architecture <span>&rarr;</span>
+            Start a conversation <span>&rarr;</span>
           </a>
         </div>
       </div>

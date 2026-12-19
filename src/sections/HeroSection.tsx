@@ -319,26 +319,51 @@ export function HeroSection() {
         }}
       />
 
-      {/* Hero Title */}
+      {/* Hero Title and essential positioning: visible without animation */}
       <div
         ref={titleRef}
-        className="relative z-[1] flex-1 flex flex-col items-center justify-center pt-24 pb-12"
+        className="relative z-[1] flex-1 flex flex-col items-center justify-center px-6 pt-24 pb-10 text-center"
       >
-        <h1 className="hero-headline text-center">
-          <span className="block">{splitText('ADITYA')}</span>
-          <span className="block md:pl-[10vw]">{splitText('DESAI')}</span>
+        <p className="section-label text-amber mb-4">AVP – AI, Data &amp; Cloud Architect &amp; CARO at MMFSL</p>
+        <h1 className="hero-headline text-center" aria-label="Aditya Desai">
+          <span className="block" aria-hidden="true">{splitText('ADITYA')}</span>
+          <span className="block md:pl-[10vw]" aria-hidden="true">{splitText('DESAI')}</span>
         </h1>
+        <p className="mt-6 max-w-3xl text-base md:text-xl leading-relaxed text-text-white">
+          AI, data and cloud architecture for regulated financial services — bringing together FinOps, GenAI/Agentic AI and compliance across a ~2.5 PB estate.
+        </p>
+        <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-muted-grey">
+          Target regions: Singapore, Dubai, Canada and Poland. Visa sponsorship is required outside India.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="mailto:aditya.desai.ai@gmail.com"
+            className="bg-amber text-midnight font-archivo font-semibold text-sm uppercase px-7 py-3.5 rounded transition-all duration-300 hover:bg-amber-light hover:-translate-y-0.5"
+            data-cursor-hover
+          >
+            Contact
+          </a>
+          <a
+            href="https://adityadesaiz.github.io/resume/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-amber/70 text-text-white font-archivo font-semibold text-sm uppercase px-7 py-3.5 rounded transition-all duration-300 hover:border-amber hover:text-amber hover:-translate-y-0.5"
+            data-cursor-hover
+          >
+            View resume
+          </a>
+        </div>
       </div>
 
       {/* Marquee Bands */}
-      <div ref={marqueeRef} className="relative z-[1] hidden md:block">
+      <div ref={marqueeRef} className="relative z-[1] hidden md:block" aria-hidden="true">
         <MarqueeBand
-          content="DVP \u2022 CLOUD ARCHITECT \u2022 FINOPS STRATEGIST \u2022 AGENTIC AI BUILDER \u2022"
+          content="AI ARCHITECTURE \u2022 DATA ARCHITECTURE \u2022 CLOUD ARCHITECTURE \u2022 FINOPS \u2022"
           direction="ltr"
           speed={30}
         />
         <MarqueeBand
-          content="DATABRICKS \u2022 MULTI-CLOUD \u2022 2.5 PB DATA ESTATES \u2022 REGULATORY COMPLIANCE \u2022"
+          content="GENAI \u2022 AGENTIC AI \u2022 ~2.5 PB ESTATE \u2022 REGULATED FINANCIAL SERVICES \u2022"
           direction="rtl"
           speed={30}
         />
@@ -349,39 +374,35 @@ export function HeroSection() {
         ref={cardsRef}
         className="relative z-[1] content-container py-8 grid grid-cols-1 md:grid-cols-3 gap-4"
       >
-        {/* Card 1 - Identity */}
-        <div className="card-surface card-surface-hover p-6 md:p-8 md:mt-0" data-cursor-hover>
-          <p className="section-label text-amber mb-2">IDENTITY</p>
-          <h4 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">Aditya Desai</h4>
-          <p className="text-muted-grey mt-1 text-sm">DVP | Cloud Architecture, FinOps & AI</p>
+        <div className="card-surface card-surface-hover p-6 md:p-8" data-cursor-hover>
+          <p className="section-label text-amber mb-2">CURRENT ROLE</p>
+          <h2 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">MMFSL</h2>
+          <p className="text-muted-grey mt-1 text-sm leading-relaxed">AVP – AI, Data &amp; Cloud Architect &amp; CARO.</p>
           <div className="flex flex-wrap gap-2 mt-4">
-            <span className="tag-pill">#FinOps</span>
-            <span className="tag-pill">#AgenticAI</span>
-            <span className="tag-pill">#CloudGovernance</span>
+            <span className="tag-pill">AI architecture</span>
+            <span className="tag-pill">Data architecture</span>
+            <span className="tag-pill">Cloud architecture</span>
           </div>
         </div>
 
-        {/* Card 2 - Focus */}
         <div className="card-surface card-surface-hover p-6 md:p-8 md:-mt-10" data-cursor-hover>
-          <p className="section-label text-amber mb-2">CURRENT FOCUS</p>
-          <h4 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">Enterprise AI Architecture</h4>
-          <p className="text-muted-grey mt-1 text-sm">Designing agentic AI systems with sub-200ms voice API latency at DVP scale.</p>
+          <p className="section-label text-amber mb-2">FOCUS AREAS</p>
+          <h2 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">FinOps &amp; GenAI</h2>
+          <p className="text-muted-grey mt-1 text-sm leading-relaxed">FinOps and GenAI/Agentic AI, designed with regulatory compliance in view.</p>
           <div className="flex flex-wrap gap-2 mt-4">
-            <span className="tag-pill">#VoiceAI</span>
-            <span className="tag-pill">#LLMOps</span>
-            <span className="tag-pill">#Latency</span>
+            <span className="tag-pill">FinOps</span>
+            <span className="tag-pill">GenAI</span>
+            <span className="tag-pill">Agentic AI</span>
           </div>
         </div>
 
-        {/* Card 3 - Geography */}
         <div className="card-surface card-surface-hover p-6 md:p-8 md:-mt-20" data-cursor-hover>
-          <p className="section-label text-amber mb-2">OPERATING REGIONS</p>
-          <h4 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">Singapore &bull; Dubai &bull; Canada &bull; Poland</h4>
-          <p className="text-muted-grey mt-1 text-sm">Target senior architect roles across regulated financial entities.</p>
+          <p className="section-label text-amber mb-2">TARGET REGIONS</p>
+          <h2 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em]">Singapore · Dubai · Canada · Poland</h2>
+          <p className="text-muted-grey mt-1 text-sm leading-relaxed">Visa sponsorship is required for roles outside India.</p>
           <div className="flex flex-wrap gap-2 mt-4">
-            <span className="tag-pill">#Global</span>
-            <span className="tag-pill">#FinTech</span>
-            <span className="tag-pill">#Banking</span>
+            <span className="tag-pill">Regulated finance</span>
+            <span className="tag-pill">Sponsorship required</span>
           </div>
         </div>
       </div>

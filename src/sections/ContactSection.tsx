@@ -47,20 +47,21 @@ export function ContactSection() {
       <div className="content-container">
         {/* Label */}
         <ScrollReveal className="flex justify-center mb-6">
-          <p className="section-label text-center">( LET&apos;S CONNECT )</p>
+          <p className="section-label text-center">( CONTACT )</p>
         </ScrollReveal>
 
         {/* Heading */}
         <h2
           ref={headingRef}
+          aria-label="Build something extraordinary"
           className="font-archivo font-extrabold uppercase text-text-white tracking-[-0.03em] text-center mb-16 md:mb-24"
           style={{
             fontSize: 'clamp(2.5rem, 8vw, 7rem)',
             lineHeight: 0.9,
           }}
         >
-          <span className="block">{splitHeading('Build Something')}</span>
-          <span className="block">{splitHeading('Extraordinary')}</span>
+          <span className="block" aria-hidden="true">{splitHeading('Build Something')}</span>
+          <span className="block" aria-hidden="true">{splitHeading('Extraordinary')}</span>
         </h2>
 
         {/* 2-column profile grid */}
@@ -75,15 +76,22 @@ export function ContactSection() {
                 loading="lazy"
               />
             </div>
+            <a
+              href="mailto:aditya.desai.ai@gmail.com"
+              className="font-mono text-sm text-amber hover:text-amber-light transition-colors duration-300 mt-6 break-all"
+              data-cursor-hover
+            >
+              aditya.desai.ai@gmail.com
+            </a>
           </ScrollReveal>
 
           {/* Right - Text */}
           <ScrollReveal className="flex flex-col justify-center">
             <p className="text-text-white text-lg leading-relaxed mb-6">
-              I&apos;m currently exploring senior architect and DVP-level opportunities across Singapore, Dubai, Canada, and Poland — specifically within regulated financial entities, cloud-nati[...]
+              I am interested in AI, data and cloud architecture opportunities in Singapore, Dubai, Canada and Poland, particularly in regulated financial services. Visa sponsorship is required for roles outside India.
             </p>
             <p className="text-muted-grey leading-relaxed mb-8">
-              If you&apos;re building at scale and need someone who thinks in systems, costs, and outcomes — let&apos;s talk.
+              If you are building governed AI, data or cloud capability and need architecture that connects cost, risk and compliance, let&apos;s talk.
             </p>
 
             {/* Social Links */}
@@ -98,7 +106,9 @@ export function ContactSection() {
                 LinkedIn <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
               </a>
               <a
-                href="#"
+                href="https://github.com/adityadesaiz"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-archivo font-semibold text-base text-text-white hover:text-amber transition-colors duration-300 inline-flex items-center gap-1 group"
                 data-cursor-hover
               >
@@ -120,11 +130,11 @@ export function ContactSection() {
         {/* CTA Bar */}
         <ScrollReveal className="mt-16 md:mt-24" delay={0.3}>
           <div className="card-surface p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <h4 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em] text-center md:text-left">
+            <h3 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em] text-center md:text-left">
               Ready to architect the next phase?
-            </h4>
+            </h3>
             <a
-              href="mailto:aditya.desai@email.com"
+              href="mailto:aditya.desai.ai@gmail.com"
               className="bg-amber text-midnight font-archivo font-semibold text-sm uppercase px-8 py-4 rounded transition-all duration-300 hover:bg-amber-light hover:-translate-y-0.5 shrink-0"
               data-cursor-hover
             >
