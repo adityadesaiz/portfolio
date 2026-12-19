@@ -1,0 +1,8 @@
+name = "drive-transfer"
+main = "worker/index.ts"
+compatibility_date = "2026-12-19"
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# Bind D1/Queues in Cloudflare dashboard or wrangler after creating resources.
+# Secrets: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, SESSION_SECRET, TOKEN_ENCRYPTION_KEY

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS oauth_tokens(user_id TEXT PRIMARY KEY,refresh_token_ciphertext TEXT NOT NULL,scopes TEXT,updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,user_id TEXT,kind TEXT,source_ref TEXT,destination_ref TEXT,status TEXT,idempotency_key TEXT UNIQUE,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY,job_id TEXT,source_id TEXT,destination_id TEXT,path TEXT,size INTEGER,md5 TEXT,state TEXT,progress INTEGER DEFAULT 0,attempts INTEGER DEFAULT 0,last_error TEXT,idempotency_key TEXT UNIQUE,updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_items_job_state ON items(job_id,state);
+CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,user_id TEXT,event TEXT,metadata_json TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
