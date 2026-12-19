@@ -21,6 +21,15 @@ const apps = [
   },
   {
     num: '03',
+    title: 'Agent Flight Recorder',
+    description:
+      'Replay and govern multi-agent runs: timeline debugging, tool-call inspection, failure injection, PII/DPDP policy checks, blast-radius scoring and incident export.',
+    tags: ['Agentic AI', 'AI governance', 'Cloudflare Workers'],
+    href: 'https://agent-flight-recorder.cloudage.workers.dev',
+    cta: 'Open Agent Flight Recorder',
+  },
+  {
+    num: '04',
     title: 'CloudAge Hub',
     description:
       'Edge micro-app ecosystem built on Cloudflare Workers, bringing together fast, single-purpose utilities for daily workflows.',
@@ -29,7 +38,7 @@ const apps = [
     cta: 'Open CloudAge Hub',
   },
   {
-    num: '04',
+    num: '05',
     title: 'AudioScribe',
     description:
       'AI audio and video transcription experience with templates, diarisation and action-oriented outputs.',
@@ -38,7 +47,7 @@ const apps = [
     cta: 'Open AudioScribe',
   },
   {
-    num: '05',
+    num: '06',
     title: 'UnlockPDF & CloudTrim',
     description:
       'Browser-based document and media utilities designed around local processing, speed and privacy.',
@@ -98,6 +107,13 @@ export function AppsSection() {
             data-cursor-hover
           >
             Open CloudTrim <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="https://github.com/adityadesaiz/agent-flight-recorder"
+            className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2"
+            data-cursor-hover
+          >
+            View Agent Flight Recorder source <span aria-hidden="true">&rarr;</span>
           </a>
           <a
             href="https://github.com/adityadesaiz/rag-quality-lab"
