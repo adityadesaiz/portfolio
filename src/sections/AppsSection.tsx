@@ -30,6 +30,15 @@ const apps = [
   },
   {
     num: '04',
+    title: 'Drive Transfer',
+    description:
+      'Move wedding photos and shared folders Drive-to-Drive without download-and-reupload loops, or upload local folders resumably with duplicates skipped and retry-failed recovery.',
+    tags: ['Google Drive', 'OAuth', 'Cloudflare Workers'],
+    href: 'https://drive-transfer.cloudage.workers.dev',
+    cta: 'Open Drive Transfer',
+  },
+  {
+    num: '05',
     title: 'CloudAge Hub',
     description:
       'Edge micro-app ecosystem built on Cloudflare Workers, bringing together fast, single-purpose utilities for daily workflows.',
@@ -38,7 +47,7 @@ const apps = [
     cta: 'Open CloudAge Hub',
   },
   {
-    num: '05',
+    num: '06',
     title: 'AudioScribe',
     description:
       'AI audio and video transcription experience with templates, diarisation and action-oriented outputs.',
@@ -47,7 +56,7 @@ const apps = [
     cta: 'Open AudioScribe',
   },
   {
-    num: '06',
+    num: '07',
     title: 'UnlockPDF & CloudTrim',
     description:
       'Browser-based document and media utilities designed around local processing, speed and privacy.',
