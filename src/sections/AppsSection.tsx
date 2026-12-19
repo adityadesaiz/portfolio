@@ -6,8 +6,8 @@ const apps = [
     title: 'Architect Studio',
     description:
       'Five private, browser-first tools: PII Redactor, CSV Data Quality Profiler, LLM Cost & Model Router, FinOps Savings Planner, and AI Governance Readiness Checker.',
-    tags: ['Live app', 'Privacy-first', 'Cloudflare-ready'],
-    href: 'apps/architect-studio/',
+    tags: ['Live app', 'Privacy-first', 'Cloudflare Workers'],
+    href: 'https://architect-studio.cloudage.workers.dev',
     cta: 'Open Architect Studio',
   },
   {
