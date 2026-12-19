@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,8 +10,10 @@ export function ImpactVideoSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(() => {
+    if (prefersReducedMotion) return;
     if (!sectionRef.current) return;
 
     // Video fade in
@@ -52,7 +55,7 @@ export function ImpactVideoSection() {
       {/* Video Background */}
       <video
         ref={videoRef}
-        autoPlay
+        autoPlay={!prefersReducedMotion}
         muted
         loop
         playsInline
@@ -75,11 +78,11 @@ export function ImpactVideoSection() {
           data-cursor-hover
         >
           <p className="font-archivo font-extrabold text-[4.5rem] leading-[0.9] tracking-[-0.02em] text-text-white">
-            36.8<span className="text-amber text-2xl">%</span>
+            ~2.5<span className="text-amber text-2xl"> PB</span>
           </p>
-          <p className="section-label text-amber mt-3">COST REDUCTION DELIVERED</p>
+          <p className="section-label text-amber mt-3">DATA ESTATE IN SCOPE</p>
           <p className="text-muted-grey text-sm mt-4 leading-relaxed">
-            Across multi-cloud estates through FinOps governance, reserved capacity optimization, and automated cost attribution.
+            AI, data and cloud architecture at MMFSL, spanning FinOps, GenAI/Agentic AI and regulated compliance.
           </p>
           <a
             href="https://adityadesaiz.github.io/resume/"
@@ -88,7 +91,7 @@ export function ImpactVideoSection() {
             className="inline-block mt-6 bg-amber text-midnight font-archivo font-semibold text-sm uppercase px-8 py-4 rounded transition-all duration-300 hover:bg-amber-light hover:-translate-y-0.5"
             data-cursor-hover
           >
-            See the architecture
+            View resume
           </a>
         </div>
       </div>

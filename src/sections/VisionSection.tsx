@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,9 +19,10 @@ interface VisionBlockProps {
 function VisionBlock({ num, title, body, quote, image, isGradient }: VisionBlockProps) {
   const blockRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(() => {
-    if (!blockRef.current || !imageRef.current) return;
+    if (prefersReducedMotion || !blockRef.current || !imageRef.current) return;
 
     // Parallax on image
     gsap.to(imageRef.current, {
@@ -79,7 +81,7 @@ export function VisionSection() {
     <section id="vision" className="w-full py-[12vw] px-6 md:px-10">
       <div className="content-container">
         <ScrollReveal className="mb-16 md:mb-24">
-          <p className="section-label mb-4">( VISION & APPROACH )</p>
+          <p className="section-label mb-4">( APPROACH )</p>
           <h2 className="section-headline">
             How I Think<br />About Architecture
           </h2>
@@ -88,15 +90,15 @@ export function VisionSection() {
         <VisionBlock
           num="01"
           title="Cost Is an Architecture Decision"
-          body="Every architectural choice has a cost signature. I design systems where cost optimization is embedded in the architecture itself — not bolted on as an afterthought. Reserved capacity, workload right-sizing, and governance automation are first-class design constraints."
-          quote="36.8% cost reduction isn't luck — it's architecture."
+          body="Every architectural choice has a cost signature. FinOps works best when cost visibility and accountability are designed into the platform, rather than reviewed only after spend has happened."
+          quote="Cost is an architecture decision."
           image="images/vision-1.jpg"
         />
 
         <VisionBlock
           num="02"
           title="Data Is a Product, Not a Byproduct"
-          body="In regulated financial entities, data governance isn't optional — it's existential. I treat data as a product with owners, SLAs, and lifecycle management. Unity Catalog with 9,000+ tables isn't a statistic — it's a governance operating model that scales."
+          body="In regulated financial services, data architecture needs clear ownership, controls and lifecycle management. Governance is part of the product, not paperwork added at the end."
           quote="Governance at scale is product management for data."
           image="images/vision-2.jpg"
         />
@@ -104,7 +106,7 @@ export function VisionSection() {
         <VisionBlock
           num="03"
           title="AI Is Infrastructure, Not a Feature"
-          body="Production AI systems require the same rigor as any critical infrastructure — latency SLAs, failover patterns, observability, and compliance audit trails. My agentic AI voice platform achieves sub-200ms latency because it's architected as infrastructure, not a prototype."
+          body="GenAI and agentic AI need the same discipline as other enterprise capabilities: clear controls, observability, compliance alignment and an operating model that can be sustained."
           quote="Prototype AI demos. Infrastructure ships."
           isGradient={true}
         />

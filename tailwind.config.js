@@ -8,7 +8,7 @@ module.exports = {
         midnight: '#0F0E0E',
         offblack: '#1A1A1A',
         'text-white': '#F2F0E6',
-        'muted-grey': '#8A8880',
+        'muted-grey': '#B8B4A8',
         'industrial-grey': '#3A3A3A',
         amber: '#D4A853',
         'amber-light': '#E0B86A',

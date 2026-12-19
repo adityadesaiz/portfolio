@@ -15,7 +15,7 @@
     --secondary: 0 0% 10%;
     --secondary-foreground: 43 20% 93%;
     --muted: 0 0% 10%;
-    --muted-foreground: 43 3% 52%;
+    --muted-foreground: 43 8% 68%;
     --accent: 40 52% 58%;
     --accent-foreground: 0 0% 6%;
     --destructive: 0 84.2% 60.2%;
@@ -43,7 +43,7 @@
 
 @layer components {
   .section-label {
-    @apply font-mono text-[0.6875rem] leading-[1.5] tracking-[0.08em] uppercase text-muted-grey;
+    @apply font-mono text-[0.75rem] leading-[1.5] tracking-[0.08em] uppercase text-muted-grey;
   }
 
   .section-headline {
@@ -74,7 +74,7 @@
   }
 
   .tag-pill {
-    @apply font-mono text-[0.625rem] leading-[1.4] tracking-[0.1em] uppercase text-muted-grey border border-industrial-grey rounded-full px-3 py-1 transition-all duration-300;
+    @apply font-mono text-[0.6875rem] leading-[1.4] tracking-[0.1em] uppercase text-muted-grey border border-industrial-grey rounded-full px-3 py-1 transition-all duration-300;
   }
 
   .tag-pill:hover {
@@ -137,4 +137,25 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #8A8880;
+}
+
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #D4A853;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-cursor-hover] {
+    cursor: auto;
+  }
 }

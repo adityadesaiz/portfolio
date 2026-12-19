@@ -4,12 +4,12 @@ import { useGSAP } from '@gsap/react';
 import { getLenis } from '@/hooks/useLenis';
 
 const menuItems = [
-  { label: 'IDENTITY', target: '#hero' },
-  { label: 'PHILOSOPHY', target: '#philosophy' },
-  { label: 'SKILLS', target: '#skills' },
-  { label: 'IMPACT', target: '#impact' },
-  { label: 'VISION', target: '#vision' },
-  { label: 'CONNECT', target: '#contact' },
+  { label: 'ABOUT', target: '#philosophy' },
+  { label: 'PROOF', target: '#metrics' },
+  { label: 'EXPERTISE', target: '#skills' },
+  { label: 'EXPERIENCE', target: '#impact' },
+  { label: 'APPROACH', target: '#vision' },
+  { label: 'CONTACT', target: '#contact' },
 ];
 
 export function NavigationHeader() {
@@ -51,6 +51,14 @@ export function NavigationHeader() {
   }, { scope: overlayRef });
 
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     if (menuOpen) {
       tlRef.current?.play();
       document.body.style.overflow = 'hidden';
@@ -85,6 +93,8 @@ export function NavigationHeader() {
           onClick={() => setMenuOpen(true)}
           className="flex flex-col gap-[6px] group"
           aria-label="Open menu"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
           data-cursor-hover
         >
           <span className="w-5 h-[2px] bg-text-white group-hover:bg-amber transition-colors duration-300" />
@@ -106,9 +116,9 @@ export function NavigationHeader() {
 
         {/* Email icon */}
         <a
-          href="mailto:aditya.desai@email.com"
+          href="mailto:aditya.desai.ai@gmail.com"
           className="text-text-white hover:text-amber transition-colors duration-300"
-          aria-label="Send email"
+          aria-label="Email Aditya Desai at aditya.desai.ai@gmail.com"
           data-cursor-hover
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -121,11 +131,14 @@ export function NavigationHeader() {
       {/* Full-screen menu overlay */}
       <div
         ref={overlayRef}
+        id="site-menu"
+        aria-hidden={!menuOpen}
         className="fixed inset-0 z-[200] bg-offblack flex flex-col items-center justify-center"
         style={{ transform: 'translateX(100%)' }}
       >
         <button
           onClick={() => setMenuOpen(false)}
+          tabIndex={menuOpen ? 0 : -1}
           className="absolute top-4 right-6 md:right-10 text-text-white hover:text-amber transition-colors duration-300"
           aria-label="Close menu"
         >
@@ -139,6 +152,7 @@ export function NavigationHeader() {
           {menuItems.map((item) => (
             <button
               key={item.label}
+              tabIndex={menuOpen ? 0 : -1}
               onClick={() => handleNavClick(item.target)}
               className="font-archivo font-extrabold text-4xl md:text-6xl uppercase text-text-white hover:text-amber transition-colors duration-300 tracking-[-0.03em]"
               data-cursor-hover

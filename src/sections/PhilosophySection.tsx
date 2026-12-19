@@ -245,15 +245,15 @@ export function PhilosophySection() {
       {/* Right Column - Text */}
       <div className="bg-offblack p-8 md:p-16 flex flex-col justify-center">
         <ScrollReveal stagger={0.1}>
-          <p className="section-label mb-6">( ENGINEERING PHILOSOPHY )</p>
+          <p className="section-label mb-6">( ABOUT )</p>
           <h2 className="section-headline mb-8">
             Depth Over Breadth.<br />Impact Over Activity.
           </h2>
           <p className="text-text-white leading-relaxed max-w-[50ch] mb-6">
-            I don&apos;t chase every technology trend. I go deep — architecting systems that move billions in cloud spend, govern petabyte-scale data estates, and deploy production AI that regulators trust.
+            I focus on architecture that can be governed, operated and explained: AI, data and cloud decisions made with cost, risk and compliance in the same conversation.
           </p>
           <p className="text-text-white leading-relaxed max-w-[50ch] mb-8">
-            My work sits at the intersection of cost engineering, regulatory compliance, and intelligent automation. Every architecture decision is measured in dollars saved, risks mitigated, and capabilities unlocked.
+            At MMFSL, my remit spans AI, data and cloud architecture, FinOps and GenAI/Agentic AI, in a regulated context shaped by RBI, VAPT and DPDP Act 2023 compliance.
           </p>
           <a
             href="https://adityadesaiz.github.io/resume/"
