@@ -31,7 +31,7 @@ export default {
       const prompt = String(body.prompt || "").slice(0, 8000).trim();
       if (!prompt) return json({ error: "Prompt is required" }, 400);
 
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
       const upstream = await fetch(endpoint, {
