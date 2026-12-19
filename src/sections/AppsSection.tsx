@@ -12,6 +12,15 @@ const apps = [
   },
   {
     num: '02',
+    title: 'RAG Quality Lab',
+    description:
+      'Local-first retrieval evaluation studio: tune chunking, overlap and top-k, inspect citations, score faithfulness, surface failures, and export evaluation reports.',
+    tags: ['RAG evaluation', 'Local-first', 'Cloudflare Workers'],
+    href: 'https://rag-quality-lab.cloudage.workers.dev',
+    cta: 'Open RAG Quality Lab',
+  },
+  {
+    num: '03',
     title: 'CloudAge Hub',
     description:
       'Edge micro-app ecosystem built on Cloudflare Workers, bringing together fast, single-purpose utilities for daily workflows.',
@@ -20,7 +29,7 @@ const apps = [
     cta: 'Open CloudAge Hub',
   },
   {
-    num: '03',
+    num: '04',
     title: 'AudioScribe',
     description:
       'AI audio and video transcription experience with templates, diarisation and action-oriented outputs.',
@@ -29,7 +38,7 @@ const apps = [
     cta: 'Open AudioScribe',
   },
   {
-    num: '04',
+    num: '05',
     title: 'UnlockPDF & CloudTrim',
     description:
       'Browser-based document and media utilities designed around local processing, speed and privacy.',
@@ -89,6 +98,13 @@ export function AppsSection() {
             data-cursor-hover
           >
             Open CloudTrim <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="https://github.com/adityadesaiz/rag-quality-lab"
+            className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2"
+            data-cursor-hover
+          >
+            View RAG Quality Lab source <span aria-hidden="true">&rarr;</span>
           </a>
           <a
             href="https://github.com/adityadesaiz/portfolio/tree/main/architect-studio"
