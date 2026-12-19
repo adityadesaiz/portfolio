@@ -36,6 +36,8 @@ const apps = [
     tags: ['Google Drive', 'OAuth', 'Cloudflare Workers'],
     href: 'https://drive-transfer.cloudage.workers.dev',
     cta: 'Open Drive Transfer',
+    sourceHref: 'https://github.com/adityadesaiz/portfolio/tree/main/drive-transfer',
+    sourceCta: 'View Drive Transfer source',
   },
   {
     num: '05',
@@ -105,6 +107,15 @@ export function AppsSection() {
               >
                 {app.cta} <span aria-hidden="true">&rarr;</span>
               </a>
+              {'sourceHref' in app && app.sourceHref ? (
+                <a
+                  href={app.sourceHref}
+                  className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2 mt-3"
+                  data-cursor-hover
+                >
+                  {app.sourceCta} <span aria-hidden="true">&rarr;</span>
+                </a>
+              ) : null}
             </article>
           ))}
         </div>
