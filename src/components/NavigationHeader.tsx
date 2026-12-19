@@ -8,6 +8,7 @@ const menuItems = [
   { label: 'PROOF', target: '#metrics' },
   { label: 'EXPERTISE', target: '#skills' },
   { label: 'EXPERIENCE', target: '#impact' },
+  { label: 'APPS', target: '#apps' },
   { label: 'APPROACH', target: '#vision' },
   { label: 'CONTACT', target: '#contact' },
 ];

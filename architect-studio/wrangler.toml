@@ -1,0 +1,14 @@
+name = "architect-studio"
+main = "src/worker.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Set the secret separately; never commit it:
+# npx wrangler secret put GEMINI_API_KEY

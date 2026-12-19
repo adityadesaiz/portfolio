@@ -7,6 +7,7 @@ import { PhilosophySection } from '@/sections/PhilosophySection';
 import { MetricsSection } from '@/sections/MetricsSection';
 import { SkillsSection } from '@/sections/SkillsSection';
 import { ImpactSection } from '@/sections/ImpactSection';
+import { AppsSection } from '@/sections/AppsSection';
 import { VisionSection } from '@/sections/VisionSection';
 import { InnovationSection } from '@/sections/InnovationSection';
 import { ImpactVideoSection } from '@/sections/ImpactVideoSection';
@@ -26,6 +27,7 @@ export default function App() {
         <MetricsSection />
         <SkillsSection />
         <ImpactSection />
+        <AppsSection />
         <VisionSection />
         <InnovationSection />
         <ImpactVideoSection />
