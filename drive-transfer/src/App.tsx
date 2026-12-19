@@ -4,6 +4,7 @@ import {demoItems,formatBytes,parseDriveFolderId,type TransferItem} from './lib/
 
 type Mode='drive'|'local';
 const liveConfigured=Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+const PORTFOLIO_URL='https://adityadesaiz.github.io/portfolio/';
 export default function App(){
  const [mode,setMode]=useState<Mode>('drive');
  const [link,setLink]=useState('https://drive.google.com/drive/folders/1WeddingPhotosDemoFolder');
@@ -50,6 +51,6 @@ export default function App(){
    <div className="card"><CheckCircle2/><h3>Forgiving</h3><p className="muted">Duplicates skipped, partial failures isolated, retry only what failed.</p></div>
   </div>
   <p className="small"><TriangleAlert size={14}/> Live mode needs Aditya’s Google Cloud OAuth client configured. Demo mode never moves real files. <Copy size={14}/> <CloudUpload size={14}/></p>
-  <footer><span>Built by Aditya Shashikant Desai · AVP – AI, Data & Cloud Architect & CARO at MMFSL</span><span><a href="https://adityadesaiz.github.io/portfolio/">Portfolio</a> · <a href="mailto:aditya.desai.ai@gmail.com">aditya.desai.ai@gmail.com</a></span></footer>
+  <footer><span>Built by Aditya Shashikant Desai · AVP – AI, Data & Cloud Architect & CARO at MMFSL</span><span><a href={PORTFOLIO_URL}>Portfolio</a> · <a href="mailto:aditya.desai.ai@gmail.com">aditya.desai.ai@gmail.com</a></span></footer>
  </div>
 }
