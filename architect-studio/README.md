@@ -31,7 +31,6 @@ npm run deploy
 
 ## Links
 
-- Portfolio: https://adityadesaiz.github.io/portfolio/
-- Resume: https://adityadesaiz.github.io/resume/
-- CloudAge Hub: https://www.cloudage.workers.dev
-- Contact: aditya.desai.ai@gmail.com
+[Portfolio](https://adityadesaiz.github.io/portfolio/) · [Résumé](https://adityadesaiz.github.io/resume/) · [Architect Studio](https://architect-studio.cloudage.workers.dev) · [CloudAge](https://www.cloudage.workers.dev) · [LinkedIn](https://www.linkedin.com/in/adityadesaiz/) · [Email](mailto:aditya.desai.ai@gmail.com)
+
+Live app: https://architect-studio.cloudage.workers.dev
