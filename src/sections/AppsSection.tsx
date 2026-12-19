@@ -1,0 +1,104 @@
+import { ScrollReveal } from '@/components/ScrollReveal';
+
+const apps = [
+  {
+    num: '01',
+    title: 'Architect Studio',
+    description:
+      'Five private, browser-first tools: PII Redactor, CSV Data Quality Profiler, LLM Cost & Model Router, FinOps Savings Planner, and AI Governance Readiness Checker.',
+    tags: ['Live app', 'Privacy-first', 'Cloudflare-ready'],
+    href: 'apps/architect-studio/',
+    cta: 'Open Architect Studio',
+  },
+  {
+    num: '02',
+    title: 'CloudAge Hub',
+    description:
+      'Edge micro-app ecosystem built on Cloudflare Workers, bringing together fast, single-purpose utilities for daily workflows.',
+    tags: ['Cloudflare Workers', 'Edge', 'Micro-apps'],
+    href: 'https://www.cloudage.workers.dev',
+    cta: 'Open CloudAge Hub',
+  },
+  {
+    num: '03',
+    title: 'AudioScribe',
+    description:
+      'AI audio and video transcription experience with templates, diarisation and action-oriented outputs.',
+    tags: ['AI transcription', 'Gemini', 'Productivity'],
+    href: 'https://audiscribe.cloudage.workers.dev',
+    cta: 'Open AudioScribe',
+  },
+  {
+    num: '04',
+    title: 'UnlockPDF & CloudTrim',
+    description:
+      'Browser-based document and media utilities designed around local processing, speed and privacy.',
+    tags: ['PDF', 'Media', 'Browser-local'],
+    href: 'https://unlockpdf.cloudage.workers.dev',
+    cta: 'Open UnlockPDF',
+  },
+];
+
+export function AppsSection() {
+  return (
+    <section id="apps" className="w-full py-[12vw] px-6 md:px-10">
+      <div className="content-container">
+        <ScrollReveal className="mb-12">
+          <p className="section-label mb-4">( LIVE APPLICATIONS )</p>
+          <h2 className="section-headline">Built, Hosted &amp; Usable</h2>
+          <p className="text-muted-grey mt-6 max-w-3xl leading-relaxed">
+            Architecture should be demonstrable. These live applications turn AI, data, cloud,
+            FinOps and governance thinking into tools people can use immediately.
+          </p>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {apps.map((app) => (
+            <article
+              key={app.title}
+              className="card-surface card-surface-hover p-6 md:p-8 relative overflow-hidden min-h-[280px] flex flex-col"
+              data-cursor-hover
+            >
+              <span className="font-mono text-[0.75rem] tracking-[0.08em] uppercase text-amber mb-3">
+                {app.num}
+              </span>
+              <h3 className="font-archivo font-semibold text-2xl text-text-white tracking-[-0.02em] mb-3">
+                {app.title}
+              </h3>
+              <p className="text-muted-grey text-sm leading-relaxed flex-1">{app.description}</p>
+              <div className="flex flex-wrap gap-2 mt-5">
+                {app.tags.map((tag) => (
+                  <span key={tag} className="tag-pill">{tag}</span>
+                ))}
+              </div>
+              <a
+                href={app.href}
+                className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2 mt-7"
+                data-cursor-hover
+              >
+                {app.cta} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-6">
+          <a
+            href="https://cloudtrim.cloudage.workers.dev"
+            className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2"
+            data-cursor-hover
+          >
+            Open CloudTrim <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="https://github.com/adityadesaiz/portfolio/tree/main/architect-studio"
+            className="font-archivo font-semibold text-amber link-hover inline-flex items-center gap-2"
+            data-cursor-hover
+          >
+            View Architect Studio source <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

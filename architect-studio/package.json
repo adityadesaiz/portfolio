@@ -1,0 +1,1 @@
+{"description":"Private browser-first AI, data and cloud micro-apps by Aditya Shashikant Desai","devDependencies":{"wrangler":"^4.0.0"},"name":"architect-studio","private":true,"scripts":{"check":"node --check src/worker.js && node test/smoke.mjs","deploy":"wrangler deploy","dev":"wrangler dev"},"type":"module","version":"1.0.0"}
