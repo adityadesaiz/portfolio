@@ -43,8 +43,8 @@ const apps = [
     num: '05',
     title: 'ReelForge',
     description:
-      'Open-source, browser-only reel generator: enter an idea, get editable scenes with animated canvas visuals, captions and synthesized beats, then download WebM/MP4. No API keys, no uploads, MIT licensed.',
-    tags: ['Open source', 'Video generator', 'Browser-local'],
+      'Open-source, browser-only reel studio with Pro presenter mode: script-density checks, Veo clip planning, verbatim dual-font captions, framework graphics, AI badge, end cards and export. No API keys, MIT licensed.',
+    tags: ['Pro mode', 'Open source', 'Presenter reels'],
     href: 'https://reelforge.cloudage.workers.dev',
     cta: 'Open ReelForge',
     sourceHref: 'https://github.com/adityadesaiz/reelforge',
