@@ -41,6 +41,17 @@ const apps = [
   },
   {
     num: '05',
+    title: 'ReelForge',
+    description:
+      'Open-source, browser-only reel generator: enter an idea, get editable scenes with animated canvas visuals, captions and synthesized beats, then download WebM/MP4. No API keys, no uploads, MIT licensed.',
+    tags: ['Open source', 'Video generator', 'Browser-local'],
+    href: 'https://reelforge.cloudage.workers.dev',
+    cta: 'Open ReelForge',
+    sourceHref: 'https://github.com/adityadesaiz/reelforge',
+    sourceCta: 'View ReelForge source',
+  },
+  {
+    num: '06',
     title: 'CloudAge Hub',
     description:
       'Edge micro-app ecosystem built on Cloudflare Workers, bringing together fast, single-purpose utilities for daily workflows.',
@@ -49,7 +60,7 @@ const apps = [
     cta: 'Open CloudAge Hub',
   },
   {
-    num: '06',
+    num: '07',
     title: 'AudioScribe',
     description:
       'AI audio and video transcription experience with templates, diarisation and action-oriented outputs.',
@@ -58,7 +69,7 @@ const apps = [
     cta: 'Open AudioScribe',
   },
   {
-    num: '07',
+    num: '08',
     title: 'UnlockPDF & CloudTrim',
     description:
       'Browser-based document and media utilities designed around local processing, speed and privacy.',
