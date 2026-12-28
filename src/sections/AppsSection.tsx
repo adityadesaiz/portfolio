@@ -1,4 +1,5 @@
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { SectionVisual } from '@/components/SectionVisual';
 
 const apps = [
   {
@@ -9,6 +10,7 @@ const apps = [
     tags: ['Live app', 'Privacy-first', 'Cloudflare Workers'],
     href: 'https://architect-studio.cloudage.workers.dev',
     cta: 'Open Architect Studio',
+    visual: 'gauge',
   },
   {
     num: '02',
@@ -18,6 +20,7 @@ const apps = [
     tags: ['RAG evaluation', 'Local-first', 'Cloudflare Workers'],
     href: 'https://rag-quality-lab.cloudage.workers.dev',
     cta: 'Open RAG Quality Lab',
+    visual: 'doc',
   },
   {
     num: '03',
@@ -27,6 +30,7 @@ const apps = [
     tags: ['Agentic AI', 'AI governance', 'Cloudflare Workers'],
     href: 'https://agent-flight-recorder.cloudage.workers.dev',
     cta: 'Open Agent Flight Recorder',
+    visual: 'loop',
   },
   {
     num: '04',
@@ -36,6 +40,7 @@ const apps = [
     tags: ['Google Drive', 'OAuth', 'Cloudflare Workers'],
     href: 'https://drive-transfer.cloudage.workers.dev',
     cta: 'Open Drive Transfer',
+    visual: 'cloud',
     sourceHref: 'https://github.com/adityadesaiz/portfolio/tree/main/drive-transfer',
     sourceCta: 'View Drive Transfer source',
   },
@@ -47,6 +52,7 @@ const apps = [
     tags: ['Pro mode', 'Open source', 'Presenter reels'],
     href: 'https://reelforge.cloudage.workers.dev',
     cta: 'Open ReelForge',
+    visual: 'film',
     sourceHref: 'https://github.com/adityadesaiz/reelforge',
     sourceCta: 'View ReelForge source',
   },
@@ -58,6 +64,7 @@ const apps = [
     tags: ['Cloudflare Workers', 'Edge', 'Micro-apps'],
     href: 'https://www.cloudage.workers.dev',
     cta: 'Open CloudAge Hub',
+    visual: 'nodes',
   },
   {
     num: '07',
@@ -67,6 +74,7 @@ const apps = [
     tags: ['AI transcription', 'Gemini', 'Productivity'],
     href: 'https://audiscribe.cloudage.workers.dev',
     cta: 'Open AudioScribe',
+    visual: 'wave',
   },
   {
     num: '08',
@@ -76,6 +84,7 @@ const apps = [
     tags: ['PDF', 'Media', 'Browser-local'],
     href: 'https://unlockpdf.cloudage.workers.dev',
     cta: 'Open UnlockPDF',
+    visual: 'doc',
   },
 ];
 
@@ -99,6 +108,9 @@ export function AppsSection() {
               className="card-surface card-surface-hover p-6 md:p-8 relative overflow-hidden min-h-[280px] flex flex-col"
               data-cursor-hover
             >
+              <div className="h-32 -mx-6 -mt-6 md:-mx-8 md:-mt-8 mb-5 overflow-hidden" aria-hidden="true">
+                <SectionVisual kind={app.visual} label="" />
+              </div>
               <span className="font-mono text-[0.75rem] tracking-[0.08em] uppercase text-amber mb-3">
                 {app.num}
               </span>
