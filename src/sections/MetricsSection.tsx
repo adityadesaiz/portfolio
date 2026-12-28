@@ -1,7 +1,9 @@
 import { MarqueeBand } from '@/components/MarqueeBand';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { SectionVisual } from '@/components/SectionVisual';
 
 interface ProofCardProps {
+  visual: string;
   value: string;
   label: string;
   description: string;
@@ -9,13 +11,16 @@ interface ProofCardProps {
   marginTop: string;
 }
 
-function ProofCard({ value, label, description, tag, marginTop }: ProofCardProps) {
+function ProofCard({ visual, value, label, description, tag, marginTop }: ProofCardProps) {
   return (
     <article
       className="card-surface card-surface-hover p-6 md:p-8"
       style={{ marginTop }}
       data-cursor-hover
     >
+      <div className="h-28 -mx-6 -mt-6 md:-mx-8 md:-mt-8 mb-6 overflow-hidden" aria-hidden="true">
+        <SectionVisual kind={visual} label="" />
+      </div>
       <p className="font-archivo font-extrabold text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-text-white">
         {value}
       </p>
@@ -39,6 +44,7 @@ export function MetricsSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <ProofCard
+            visual="layers"
             value="~2.5 PB"
             label="DATA ESTATE"
             description="Architecture scope spanning an approximately 2.5 petabyte estate."
@@ -46,6 +52,7 @@ export function MetricsSection() {
             marginTop="0px"
           />
           <ProofCard
+            visual="award"
             value="2025"
             label="VISIONARY AWARD"
             description="Recipient of the 2025 Visionary Award."
@@ -53,6 +60,7 @@ export function MetricsSection() {
             marginTop="40px"
           />
           <ProofCard
+            visual="shield"
             value="Certified"
             label="DATABRICKS PLATFORM ARCHITECT"
             description="Databricks Certified Platform Architect."
@@ -60,6 +68,7 @@ export function MetricsSection() {
             marginTop="80px"
           />
           <ProofCard
+            visual="gauge"
             value="Regulated"
             label="COMPLIANCE CONTEXT"
             description="Architecture aligned to RBI, VAPT and DPDP Act 2023 compliance requirements."

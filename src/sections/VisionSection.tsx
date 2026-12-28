@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { SectionVisual } from '@/components/SectionVisual';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -41,6 +42,11 @@ function VisionBlock({ num, title, body, quote, image, isGradient }: VisionBlock
     <div ref={blockRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 md:mb-32 last:mb-0">
       {/* Left - Image */}
       <div className="relative overflow-hidden rounded-sm" style={{ minHeight: '300px' }}>
+        {isGradient ? (
+          <div ref={imageRef} className="absolute inset-0" aria-hidden="true">
+            <SectionVisual kind="nodes" label="Diagram of connected AI infrastructure components" />
+          </div>
+        ) : (
         <div
           ref={imageRef}
           className="absolute inset-0"
@@ -55,6 +61,7 @@ function VisionBlock({ num, title, body, quote, image, isGradient }: VisionBlock
             willChange: 'transform',
           }}
         />
+        )}
       </div>
 
       {/* Right - Text */}
