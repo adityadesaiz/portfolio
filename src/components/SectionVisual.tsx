@@ -13,12 +13,12 @@ const MUTED = '#8A8578';
 export function SectionVisual({ kind, label, className = '' }: SectionVisualProps) {
   return (
     <svg
-      viewBox="0 0 400 180"
+      viewBox="-12 -12 424 204"
       role="img"
       aria-label={label}
       className={className}
-      preserveAspectRatio="xMidYMid slice"
-      style={{ display: 'block', width: '100%', height: '100%' }}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: 'block', width: '100%', height: '100%', background: '#141310' }}
     >
       <rect width="400" height="180" fill="#141310" />
       {Array.from({ length: 9 }).map((_, i) => (
