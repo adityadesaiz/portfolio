@@ -85,9 +85,10 @@ export function NavigationHeader() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[100] px-6 md:px-10 py-4 flex items-center justify-between transition-all duration-400 ${
-          scrolled ? 'bg-midnight/95 backdrop-blur-xl' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-[100] px-6 md:px-10 py-4 flex items-center justify-between transition-colors duration-300 ${
+          scrolled ? 'bg-midnight shadow-[0_1px_0_rgba(242,240,230,0.08)]' : 'bg-transparent'
         }`}
+        style={{ backgroundColor: scrolled ? '#0F0E0E' : 'transparent' }}
       >
         {/* Hamburger */}
         <button
